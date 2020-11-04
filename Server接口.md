@@ -1,3 +1,5 @@
+本接口主要实现用户操作相关功能
+
 接口地址。仅支持HTTPS协议，请求方法仅支持POST，POST内容为JSON格式
 
 ```url
@@ -10,7 +12,7 @@ https://server.bandoristation.com/
 
 ## 用户登陆
 
-### 登陆
+### 登陆账号
 
 获取用户访问Token
 
@@ -67,3 +69,102 @@ status为success将会返回两种结果，登陆成功或者需要验证邮箱
 | --- | --- | --- |
 | status | string | success/failure |
 | response | string | status为success时返回空字符串，为failure时返回原因 |
+
+### 注册账号
+
+#### 参数
+
+| 字段名 | 数据类型 | 填入值 | 说明 |
+| --- | --- | --- | --- |
+| function_group | string | UserLogin |
+| function | string | signup |
+| username | string | 用户名 |
+| password | string | 密码 |
+| email | string | 邮箱地址 |
+
+#### 响应数据
+
+| 字段名 | 数据类型 | 说明 |
+| --- | --- | --- |
+| status | string | success/failure |
+| response | object/string | status为success时返回object，为failure时返回原因 |
+
+response:
+
+| 字段名 | 数据类型 | 说明 |
+| --- | --- | --- |
+| token | string | 用来验证的临时Token，有效期10分钟，仅可用作验证访问授权，验证完成之后即丢弃 |
+| redirect_to | string | 重定向页面地址，此处固定为“verify-email” |
+
+### 获取注册时设置的邮箱地址
+
+※需要设置请求头，内容为验证用临时Token
+
+#### 参数
+
+| 字段名 | 数据类型 | 填入值 | 说明 |
+| --- | --- | --- | --- |
+| function_group | string | UserLogin |
+| function | string | getCurrentEmail |
+
+#### 响应数据
+
+| 字段名 | 数据类型 | 说明 |
+| --- | --- | --- |
+| status | string | success/failure |
+| response | object/string | status为success时返回object，为failure时返回原因 |
+
+response:
+
+| 字段名 | 数据类型 | 说明 |
+| --- | --- | --- |
+| email | string | 注册时设置的邮箱地址 |
+
+### 修改注册时设置的邮箱地址
+
+※需要设置请求头，内容为验证用临时Token
+
+#### 参数
+
+| 字段名 | 数据类型 | 填入值 | 说明 |
+| --- | --- | --- | --- |
+| function_group | string | UserLogin |
+| function | string | changeEmail |
+| email | string | 新的邮箱地址 |
+
+#### 响应数据
+
+| 字段名 | 数据类型 | 说明 |
+| --- | --- | --- |
+| status | string | success/failure |
+| response | object/string | status为success时返回object，为failure时返回原因 |
+
+response:
+
+| 字段名 | 数据类型 | 说明 |
+| --- | --- | --- |
+| new_email | string | 修改后的邮箱地址 |
+
+### 发送邮箱验证码
+
+※需要设置请求头，内容为验证用临时Token
+
+#### 参数
+
+| 字段名 | 数据类型 | 填入值 | 说明 |
+| --- | --- | --- | --- |
+| function_group | string | UserLogin |
+| function | string | sendEmailVerificationCode |
+
+#### 响应数据
+
+| 字段名 | 数据类型 | 说明 |
+| --- | --- | --- |
+| status | string | success/failure |
+| response | object/string | status为success时返回object，为failure时返回原因 |
+
+response:
+
+| 字段名 | 数据类型 | 说明 |
+| --- | --- | --- |
+| email | string | 发送验证码到的邮箱地址 |

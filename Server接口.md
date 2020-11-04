@@ -1,0 +1,69 @@
+接口地址。仅支持HTTPS协议，请求方法仅支持POST，POST内容为JSON格式
+
+```url
+https://server.bandoristation.com/
+```
+
+```diff
+! 本接口中大部分请求方法都需要设置“Auth-Token”请求头，内容为登陆时服务器返回的Token值。需要设置请求头的请求会标注说明，具体添加内容不再下面赘述
+```
+
+### 用户登陆
+
+* **登陆**
+
+获取用户访问Token
+
+**参数**
+
+| 字段名 | 数据类型 | 填入值 | 说明 |
+| --- | --- | --- | --- |
+| function_group | string | UserLogin |
+| function | string | login |
+| username | string | 用户名 | 可以是用户名或者邮箱地址 |
+| password | string | 用户密码 |
+
+**响应数据**
+
+| 字段名 | 数据类型 | 说明 |
+| --- | --- | --- |
+| status | string | success/failure |
+| response | object/string | status为success时返回object，为failure时返回原因 |
+
+response:
+
+status为success将会返回两种结果，登陆成功或者需要验证邮箱
+
+登陆成功：
+
+| 字段名 | 数据类型 | 说明 |
+| --- | --- | --- |
+| token | string | 用户访问长期Token，有效期30天，用来授权访问Server以及部分WebSocket接口 |
+| avatar | string | 用户头像文件名，头像文件可以从地址 https://assets.bandoristation.com/images/user-avatar/{avatar} 获取 |
+
+需要验证邮箱：
+
+| 字段名 | 数据类型 | 说明 |
+| --- | --- | --- |
+| token | string | 用来验证的临时Token，有效期10分钟，仅可用作验证访问授权，验证完成之后即丢弃 |
+| redirect_to | string | 重定向页面地址，此处固定为“verify-email” |
+
+* **退出登陆**
+
+※需要设置请求头
+
+清除服务端用户登陆状态
+
+**参数**
+
+| 字段名 | 数据类型 | 填入值 | 说明 |
+| --- | --- | --- | --- |
+| function_group | string | UserLogin |
+| function | string | logout |
+
+**响应数据**
+
+| 字段名 | 数据类型 | 说明 |
+| --- | --- | --- |
+| status | string | success/failure |
+| response | string | status为success时返回空字符串，为failure时返回原因 |

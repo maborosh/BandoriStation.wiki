@@ -168,3 +168,94 @@ response:
 | 字段名 | 数据类型 | 说明 |
 | --- | --- | --- |
 | email | string | 发送验证码到的邮箱地址 |
+
+### 验证邮箱
+
+※需要设置请求头，内容为验证用临时Token
+
+#### 参数
+
+| 字段名 | 数据类型 | 填入值 | 说明 |
+| --- | --- | --- | --- |
+| function_group | string | UserLogin |
+| function | string | verifyEmail |
+| verification_code | string | 发送到邮箱的验证码 |
+
+#### 响应数据
+
+| 字段名 | 数据类型 | 说明 |
+| --- | --- | --- |
+| status | string | success/failure |
+| response | object/string | status为success时返回object，为failure时返回原因 |
+
+response:
+
+| 字段名 | 数据类型 | 说明 |
+| --- | --- | --- |
+| token | string | 用户访问长期Token，有效期30天，用来授权访问Server以及部分WebSocket接口 |
+| avatar | string | 用户头像文件名，头像文件可以从地址 https://assets.bandoristation.com/images/user-avatar/{avatar} 获取 |
+
+### 重置密码发送邮箱验证码
+
+#### 参数
+
+| 字段名 | 数据类型 | 填入值 | 说明 |
+| --- | --- | --- | --- |
+| function_group | string | UserLogin |
+| function | string | resetPasswordSendEmailVerificationCode |
+| email | string | 账号绑定的邮箱地址 |
+
+#### 响应数据
+
+| 字段名 | 数据类型 | 说明 |
+| --- | --- | --- |
+| status | string | success/failure |
+| response | object/string | status为success时返回object，为failure时返回原因 |
+
+response:
+
+| 字段名 | 数据类型 | 说明 |
+| --- | --- | --- |
+| email | string | 发送验证码到的邮箱地址 |
+
+### 重置密码验证邮箱
+
+#### 参数
+
+| 字段名 | 数据类型 | 填入值 | 说明 |
+| --- | --- | --- | --- |
+| function_group | string | UserLogin |
+| function | string | verifyEmail |
+| verification_code | string | 发送到邮箱的验证码 |
+
+#### 响应数据
+
+| 字段名 | 数据类型 | 说明 |
+| --- | --- | --- |
+| status | string | success/failure |
+| response | object/string | status为success时返回object，为failure时返回原因 |
+
+response:
+
+| 字段名 | 数据类型 | 说明 |
+| --- | --- | --- |
+| token | string | 用来重置密码的临时Token，有效期10分钟，仅可用作重置密码，重置完成之后即丢弃 |
+
+### 重置密码
+
+※需要设置请求头，内容为重置密码用临时Token
+
+#### 参数
+
+| 字段名 | 数据类型 | 填入值 | 说明 |
+| --- | --- | --- | --- |
+| function_group | string | UserLogin |
+| function | string | resetPassword |
+| password | string | 新的密码 |
+
+#### 响应数据
+
+| 字段名 | 数据类型 | 说明 |
+| --- | --- | --- |
+| status | string | success/failure |
+| response | object/string | status为success时返回空字符串，为failure时返回原因 |

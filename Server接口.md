@@ -259,3 +259,129 @@ response:
 | --- | --- | --- |
 | status | string | success/failure |
 | response | object/string | status为success时返回空字符串，为failure时返回原因 |
+
+## 主界面操作
+
+### 初始化账号数据
+
+※需要设置请求头
+
+#### 参数
+
+| 字段名 | 数据类型 | 填入值 | 说明 |
+| --- | --- | --- | --- |
+| function_group | string | MainAction |
+| function | string | initializeAccountSetting |
+
+#### 响应数据
+
+| 字段名 | 数据类型 | 说明 |
+| --- | --- | --- |
+| status | string | success/failure |
+| response | object/string | status为success时返回object，为failure时返回原因 |
+
+response:
+
+| 字段名 | 数据类型 | 说明 |
+| --- | --- | --- |
+| avatar | string | 用户头像文件名，头像文件可以从地址 https://assets.bandoristation.com/images/user-avatar/{avatar} 获取 |
+
+### 获取房间号筛选设置
+
+※需要设置请求头
+
+#### 参数
+
+| 字段名 | 数据类型 | 填入值 | 说明 |
+| --- | --- | --- | --- |
+| function_group | string | MainAction |
+| function | string | getRoomNumberFilter |
+
+#### 响应数据
+
+| 字段名 | 数据类型 | 说明 |
+| --- | --- | --- |
+| status | string | success/failure |
+| response | object/string | status为success时返回object，为failure时返回原因 |
+
+response:
+
+| 字段名 | 数据类型 | 说明 |
+| --- | --- | --- |
+| type | array | 房间号类型 |
+| keyword | array | 筛选关键字 |
+| user | array | 筛选用户 |
+
+type数组元素包含“7”、“12”、“18”、“25”、“other”
+user数组元素为对象，结构如下
+
+| 字段名 | 数据类型 | 说明 |
+| --- | --- | --- |
+| type | string | 用户类型 |
+| user_id | number | 用户ID |
+
+房间号筛选设置JSON结构示例如下：
+
+```json
+{
+  "type":[
+    "7",
+    "12",
+    "other"
+  ],
+  "keyword":[
+    "跳",
+    "小分"
+  ],
+  "user":[
+    {
+      "type":"qq",
+      "user_id":123456789
+    },
+    {
+      "type":"local",
+      "user_id":12345
+    }
+  ]
+}
+```
+### 更新房间号筛选设置
+
+※需要设置请求头
+
+#### 参数
+
+| 字段名 | 数据类型 | 填入值 | 说明 |
+| --- | --- | --- | --- |
+| function_group | string | MainAction |
+| function | string | updateRoomNumberFilter |
+| room_number_filter | object | 房间号筛选设置，格式见上方说明 |
+
+#### 响应数据
+
+| 字段名 | 数据类型 | 说明 |
+| --- | --- | --- |
+| status | string | success/failure |
+| response | object/string | status为success时返回空字符串，为failure时返回原因 |
+
+### 举报用户
+
+※需要设置请求头
+
+#### 参数
+
+| 字段名 | 数据类型 | 填入值 | 说明 |
+| --- | --- | --- | --- |
+| function_group | string | MainAction |
+| function | string | informUser |
+| type | string | 用户类型，获取自房间号消息 |
+| user_id | number | 用户ID，获取自房间号消息 |
+| raw_message | string | 房间号消息原文 |
+| reason | string | 举报原因 |
+
+#### 响应数据
+
+| 字段名 | 数据类型 | 说明 |
+| --- | --- | --- |
+| status | string | success/failure |
+| response | object/string | status为success时返回空字符串，为failure时返回原因 |

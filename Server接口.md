@@ -355,7 +355,7 @@ user数组元素为对象，结构如下
 | --- | --- | --- | --- |
 | function_group | string | MainAction |
 | function | string | updateRoomNumberFilter |
-| room_number_filter | object | 房间号筛选设置，格式见上方说明 |
+| room_number_filter | object | 房间号筛选设置 | 格式见上方说明 |
 
 #### 响应数据
 
@@ -374,9 +374,9 @@ user数组元素为对象，结构如下
 | --- | --- | --- | --- |
 | function_group | string | MainAction |
 | function | string | informUser |
-| type | string | 用户类型，获取自房间号消息 |
-| user_id | number | 用户ID，获取自房间号消息 |
-| raw_message | string | 房间号消息原文 |
+| type | string | 用户类型 | 获取自房间号消息 |
+| user_id | number | 用户ID | 获取自房间号消息 |
+| raw_message | string | 房间号消息原文 | 获取自房间号消息 |
 | reason | string | 举报原因 |
 
 #### 响应数据

@@ -402,3 +402,175 @@ user数组元素为对象，结构如下
 | --- | --- | --- |
 | status | string | success/failure |
 | response | object/string | status为success时返回空字符串，为failure时返回原因 |
+
+## 账号管理
+
+### 获取账号设置
+
+※需要设置请求头
+
+#### 参数
+
+| 字段名 | 数据类型 | 填入值 | 说明 |
+| --- | --- | --- | --- |
+| function_group | string | AccountManage |
+| function | string | getInitialData |
+
+#### 响应数据
+
+| 字段名 | 数据类型 | 说明 |
+| --- | --- | --- |
+| status | string | success/failure |
+| response | object/string | status为success时返回object，为failure时返回原因 |
+
+response:
+
+| 字段名 | 数据类型 | 说明 |
+| --- | --- | --- |
+| username | string | 用户名 |
+| email | string | 绑定的邮箱地址 |
+| qq | number | 绑定的QQ号 |
+
+### 更新头像
+
+※需要设置请求头
+
+#### 参数
+
+| 字段名 | 数据类型 | 填入值 | 说明 |
+| --- | --- | --- | --- |
+| function_group | string | AccountManage |
+| function | string | updateAvatar |
+| image | string | 头像图片base64编码 | 字符串开头必须为“data:image/png;base64,” |
+
+#### 响应数据
+
+| 字段名 | 数据类型 | 说明 |
+| --- | --- | --- |
+| status | string | success/failure |
+| response | object/string | status为success时返回object，为failure时返回原因 |
+
+response:
+
+| 字段名 | 数据类型 | 说明 |
+| --- | --- | --- |
+| avatar | string | 用户头像文件名，头像文件可以从地址 https://assets.bandoristation.com/images/user-avatar/{avatar} 获取 |
+
+### 更新用户名
+
+※需要设置请求头
+
+#### 参数
+
+| 字段名 | 数据类型 | 填入值 | 说明 |
+| --- | --- | --- | --- |
+| function_group | string | AccountManage |
+| function | string | updateUsername |
+| username | string | 新的用户名 |
+
+#### 响应数据
+
+| 字段名 | 数据类型 | 说明 |
+| --- | --- | --- |
+| status | string | success/failure |
+| response | object/string | status为success时返回object，为failure时返回原因 |
+
+response:
+
+| 字段名 | 数据类型 | 说明 |
+| --- | --- | --- |
+| username | string | 更新后的用户名 |
+
+### 更新密码
+
+※需要设置请求头
+
+#### 参数
+
+| 字段名 | 数据类型 | 填入值 | 说明 |
+| --- | --- | --- | --- |
+| function_group | string | AccountManage |
+| function | string | updateUsername |
+| new_password | string | 新的密码 |
+
+#### 响应数据
+
+| 字段名 | 数据类型 | 说明 |
+| --- | --- | --- |
+| status | string | success/failure |
+| response | object/string | status为success时返回空字符串，为failure时返回原因 |
+
+### 更新邮箱地址发送验证码
+
+※需要设置请求头
+
+#### 参数
+
+| 字段名 | 数据类型 | 填入值 | 说明 |
+| --- | --- | --- | --- |
+| function_group | string | AccountManage |
+| function | string | updateEmailSendVerificationCode |
+| email | string | 新的邮箱地址 |
+
+#### 响应数据
+
+| 字段名 | 数据类型 | 说明 |
+| --- | --- | --- |
+| status | string | success/failure |
+| response | object/string | status为success时返回object，为failure时返回原因 |
+
+response:
+
+| 字段名 | 数据类型 | 说明 |
+| --- | --- | --- |
+| email | string | 发送验证码到的邮箱地址 |
+
+### 验证新的邮箱地址
+
+※需要设置请求头
+
+#### 参数
+
+| 字段名 | 数据类型 | 填入值 | 说明 |
+| --- | --- | --- | --- |
+| function_group | string | AccountManage |
+| function | string | updateEmailSendVerificationCode |
+| verification_code | string | 发送到新邮箱的验证码 |
+
+#### 响应数据
+
+| 字段名 | 数据类型 | 说明 |
+| --- | --- | --- |
+| status | string | success/failure |
+| response | object/string | status为success时返回object，为failure时返回原因 |
+
+response:
+
+| 字段名 | 数据类型 | 说明 |
+| --- | --- | --- |
+| email | string | 更新后的邮箱地址 |
+
+### 绑定QQ号
+
+※需要设置请求头
+
+#### 参数
+
+| 字段名 | 数据类型 | 填入值 | 说明 |
+| --- | --- | --- | --- |
+| function_group | string | AccountManage |
+| function | string | updateEmailSendVerificationCode |
+| qq | number | 需要绑定的QQ号 |
+
+#### 响应数据
+
+| 字段名 | 数据类型 | 说明 |
+| --- | --- | --- |
+| status | string | success/failure |
+| response | object/string | status为success时返回object，为failure时返回原因 |
+
+response:
+
+| 字段名 | 数据类型 | 说明 |
+| --- | --- | --- |
+| qq | string | 更新后的邮箱地址 |

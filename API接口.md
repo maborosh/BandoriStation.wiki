@@ -20,7 +20,7 @@ https://api.bandoristation.com/?function=query_room_number
 {"function":"query_room_number"}
 ```
 
-#### 目录
+### 目录
 - [查询房间数据](#查询房间数据)
 - [提交房间数据](#提交房间数据)
 - [获取在线人数](#获取在线人数)

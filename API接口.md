@@ -1,3 +1,5 @@
+本接口提供主要提供开放查询的功能
+
 接口地址。支持HTTP/HTTPS协议
 
 ```url
@@ -17,6 +19,11 @@ https://api.bandoristation.com/?function=query_room_number
 ```json
 {"function":"query_room_number"}
 ```
+
+#### 目录
+- [查询房间数据](#查询房间数据)
+- [提交房间数据](#提交房间数据)
+- [获取在线人数](#获取在线人数)
 
 ### 查询房间数据
 

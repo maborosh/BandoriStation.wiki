@@ -185,6 +185,13 @@ response
 
 | 字段名 | 数据类型 | 填入值 | 说明 |
 | --- | --- | --- | --- |
+| action | string | setAccessPermission |
+| data | object |
+
+data
+
+| 字段名 | 数据类型 | 填入值 | 说明 |
+| --- | --- | --- | --- |
 | token | string | 用户访问Token | 在Server接口登陆后获取 |
 
 #### 返回数据

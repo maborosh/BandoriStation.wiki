@@ -12,7 +12,7 @@ WebSocket API需要客户端发送心跳包维持连接，心跳包内容可以�
 {
   "action":"heartbeat",
   "data":{
-    "client":""  // 此处填写客户端名
+    "client":""  //此处填写客户端名
   }
 }
 ```

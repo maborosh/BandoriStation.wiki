@@ -149,7 +149,7 @@ data
 #### 返回数据
 
 | 字段名 | 数据类型 | 说明 |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | status | string | success |
 | action | string | sendServerTime |
 | response | object |

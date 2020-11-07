@@ -58,7 +58,7 @@ WebSocket API需要客户端发送心跳包维持连接，心跳包内容可以�
 当“status”字段为“failure”时，返回数据为提示消息
 
 | 字段名 | 数据类型 | 说明 |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | status | string | failure |
 | action | string | sendNotice |
 | response | string | 消息内容 |
@@ -82,7 +82,7 @@ WebSocket API需要客户端发送心跳包维持连接，心跳包内容可以�
 #### 房间号消息
 
 | 字段名 | 数据类型 | 说明 |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | status | string | success |
 | action | string | sendRoomNumberList |
 | response | array | 内部数据格式请参阅《API接口》中“查询房间数据”相关说明 |
@@ -90,7 +90,7 @@ WebSocket API需要客户端发送心跳包维持连接，心跳包内容可以�
 #### 聊天消息
 
 | 字段名 | 数据类型 | 说明 |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | status | string | success |
 | action | string | sendChat |
 | response | array |
@@ -98,7 +98,7 @@ WebSocket API需要客户端发送心跳包维持连接，心跳包内容可以�
 response中的单条数据
 
 | 字段名 | 数据类型 | 说明 |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | timestamp | number | 消息发送时间，13位时间戳 |
 | content | string | 消息内容 |
 | user_info | object | 用户信息 |
@@ -106,7 +106,7 @@ response中的单条数据
 user_info
 
 | 字段名 | 数据类型 | 说明 |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | user_id | number | 用户ID |
 | username | string | 用户名 |
 | avatar | string | 用户头像文件名，头像文件可以从地址 https://assets.bandoristation.com/images/user-avatar/{avatar} 获取 |
@@ -156,7 +156,7 @@ data
 response
 
 | 字段名 | 数据类型 | 说明 |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | time | number | 13位时间戳 |
 
 ### 获取房间号列表
@@ -171,7 +171,7 @@ response
 #### 返回数据
 
 | 字段名 | 数据类型 | 说明 |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | status | string | success |
 | action | string | sendRoomNumberList |
 | response | array | 内部数据格式请参阅《API接口》中“查询房间数据”相关说明 |
@@ -226,7 +226,7 @@ data
 #### 返回数据
 
 | 字段名 | 数据类型 | 说明 |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | status | string | success |
 | action | string | initializeChatRoom |
 | response | object |
@@ -234,7 +234,7 @@ data
 response
 
 | 字段名 | 数据类型 | 说明 |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | message_list | array | 消息数组，格式与推送消息中的聊天消息一致 |
 | self_id | number | 当前访问接口的用户ID |
 | is_end | boolean | 消息列表是否加载完全* |
@@ -282,7 +282,7 @@ data
 #### 返回数据
 
 | 字段名 | 数据类型 | 说明 |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | status | string | success |
 | action | string | loadChatLog |
 | response | object |
@@ -290,6 +290,6 @@ data
 response
 
 | 字段名 | 数据类型 | 说明 |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | message_list | array | 消息数组，格式与推送消息中的聊天消息一致 |
 | is_end | boolean | 消息列表是否加载完全 |
